@@ -1,0 +1,22 @@
+{
+  "name": "data-modelling-basics",
+  "version": "1.0.0",
+  "description": "a basic workflow to understand data modelling for backend with mongoose",
+  "keywords": [
+    "node",
+    "javascript",
+    "mongoose",
+    "schemas",
+    "models"
+  ],
+  "license": "ISC",
+  "author": "saurabh joshi",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "mongoose": "^9.9.3"
+  }
+}
