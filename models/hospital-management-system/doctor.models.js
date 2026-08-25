@@ -1,16 +1,16 @@
 import mongoose from "mongoose";
 
 // Schema to track the working-hours of doctors in a hospital
-// const doctorTimingSchema = new mongoose.Schema({
-//     hospitalName: {
-//         type: mongoose.Schema.Types.ObjectId,
-//         ref: 'Hospital'
-//     },
-//     workingHours: {
-//         type: String,
-//         required: true
-//     }
-// });
+const doctorTimingSchema = new mongoose.Schema({
+    hospitalName: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Hospital'
+    },
+    workingHours: {
+        type: String,
+        required: true
+    }
+});
 
 
 // Main "Doctor" schema
@@ -36,12 +36,9 @@ const doctorSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    worksInHospitals: [
-        {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: 'Hospital'
-        }
-    ]
+    worksInHospitals: {
+        type: [doctorTimingSchema]
+    }
 }, { timestamps: true });
 
 export const Doctor = mongoose.model('Doctor', doctorSchema);
