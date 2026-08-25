@@ -3,11 +3,13 @@ import mongoose from "mongoose";
 const medicalRecordSchema = new mongoose.Schema({
     patientDetails: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Patient'
+        ref: 'Patient',
+        required: true
     },
     treatedByDoctor: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Doctor'
+        ref: 'Doctor',
+        required: true
     },
     diagnosis: {
         type: String,
@@ -19,7 +21,8 @@ const medicalRecordSchema = new mongoose.Schema({
         }
     ],
     dateOfVisit: {
-        type: Date
+        type: Date,
+        required: true
     },
     remarks: {
         type: String
